@@ -1,20 +1,34 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import PersonScreen from './src/screens/Person';
+import VehiclesScreen from './src/screens/Vehicles';
 
-export default function App() {
+export type RootStackParamList = {
+  Person: undefined;
+  Vehicles: { vehiclesUrls: string[] };
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+const App = () => {
+  
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Person">
+        <Stack.Screen
+          name="Person"
+          component={PersonScreen}
+          options={{ title: 'Luke Skywalker' }}
+        />
+        <Stack.Screen
+          name="Vehicles"
+          component={VehiclesScreen}
+          options={{ title: 'Vehicles' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
